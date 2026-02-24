@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpdesk Dashboard</title>
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Lato:300,400,700"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="support.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>HELPDESK</h1>
+        <button id="newTicket" class="primary-btn">New Ticket</button>
+      </header>
+
+      <!-- STATUS CARDS -->
+      <div class="status-dashboard">
+        <div class="status-card">
+          <h4>Total Tickets</h4>
+          <p id="totalCount">0</p>
+        </div>
+
+        <div class="status-card">
+          <h4>Open</h4>
+          <p id="openCount">0</p>
+        </div>
+
+        <div class="status-card">
+          <h4>In Progress</h4>
+          <p id="progressCount">0</p>
+        </div>
+
+        <div class="status-card">
+          <h4>Resolved</h4>
+          <p id="resolvedCount">0</p>
+        </div>
+      </div>
+
+      <!-- CHART SECTION -->
+      <div class="analytics">
+        <div class="chart-card">
+          <h3>Tickets Overview</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>Tickets Statistics</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <!-- BOARD SECTION -->
+      <div class="board-section">
+        <h3>Support Tickets Board</h3>
+
+        <div class="board">
+          <div class="board-column">
+            <h4>To Do</h4>
+            <div id="todoColumn"></div>
+          </div>
+
+          <div class="board-column">
+            <h4>In Progress</h4>
+            <div id="progressColumn"></div>
+          </div>
+
+          <div class="board-column">
+            <h4>Resolved</h4>
+            <div id="resolvedColumn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP FORM -->
+    <div class="popup" id="popupForm">
+      <div class="form-card">
+        <span id="closeBtn" class="close">&times;</span>
+        <h2>Create Ticket</h2>
+
+        <form id="ticketForm">
+          <input type="text" id="title" placeholder="Title" required />
+
+          <select id="priority" required>
+            <option value="">Select Priority</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+
+          <input type="email" id="email" placeholder="Email" required />
+
+          <textarea
+            id="description"
+            placeholder="Describe issue..."
+            required
+          ></textarea>
+
+          <button type="submit" class="primary-btn">Create Ticket</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="support.js"></script>
+  </body>
+</html>
